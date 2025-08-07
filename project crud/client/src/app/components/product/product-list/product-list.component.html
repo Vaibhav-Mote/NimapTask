@@ -1,0 +1,28 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Product ID</th>
+      <th>Product Name</th>
+      <th>Category Name</th>
+      <th>Category ID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>{{ product.product_id }}</td>
+      <td>{{ product.product_name }}</td>
+      <td>{{ product.category_name }}</td>
+      <td>{{ product.category_id }}</td>
+      <td>
+        <button (click)="editProduct(product)">Edit</button>
+        <button (click)="deleteProduct(product.product_id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<div class="pagination">
+  <button [disabled]="pagination.page === 1" (click)="changePage(pagination.page - 1)">Previous</button>
+  <span>Page {{ pagination.page }} of {{ totalPages }}</span>
+  <button [disabled]="pagination.page === totalPages" (click)="changePage(pagination.page + 1)">Next</button>
+</div>

@@ -1,0 +1,11 @@
+<div class="container">
+  <h1>Inventory Management</h1>
+  <h2>Categories</h2>
+  <app-category-form (categoryAdded)="loadCategories()"></app-category-form>
+  <app-category-list [categories]="categories" (categoryDeleted)="loadCategories()"></app-category-list>
+  <h2>Products</h2>
+  <app-product-form [categories]="categories" (productAdded)="loadProducts()"></app-product-form>
+  <app-product-list [products]="products" [pagination]="pagination" 
+                   (pageChanged)="changePage($event)" 
+                   (productDeleted)="loadProducts()"></app-product-list>
+</div>

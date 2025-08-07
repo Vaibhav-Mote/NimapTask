@@ -1,0 +1,7 @@
+<div>
+  <input [(ngModel)]="product.name" placeholder="Product Name" />
+  <select [(ngModel)]="product.categoryId">
+    <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+  </select>
+  <button (click)="saveProduct()">Save</button>
+</div>
